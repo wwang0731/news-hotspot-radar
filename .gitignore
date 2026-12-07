@@ -20,3 +20,6 @@ archive/*/streaming/.tmp/
 
 # local tool settings
 .claude/settings.local.json
+
+# recording (submitted to Canvas separately)
+*.mp4
