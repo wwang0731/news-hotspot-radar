@@ -1,0 +1,22 @@
+# secrets: never commit
+.env
+# local environment and data (data sources are documented in the README)
+.venv/
+data/
+archive/*/data/
+__pycache__/
+*.pyc
+.DS_Store
+
+# streaming state (new project and archived gold case study)
+streaming/landing/
+streaming/out/
+streaming/.checkpoint/
+streaming/.tmp/
+archive/*/streaming/landing/
+archive/*/streaming/out/
+archive/*/streaming/.checkpoint/
+archive/*/streaming/.tmp/
+
+# local tool settings
+.claude/settings.local.json

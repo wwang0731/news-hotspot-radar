@@ -1,0 +1,42 @@
+trading_day,cause,secondary,mechanism,confidence,evidence
+2021-06-03,fed_us_data,dollar,strong US data lifts Fed taper bets and the dollar,high,Precious gold slides over 2 as strong US data bolsters Fed taper bets
+2021-06-17,fed_us_data,dollar,FOMC signals earlier rate hikes,high,Gold tumbles toward 1800 after Fed signals higher rates
+2021-08-06,fed_us_data,dollar,jobs report beats estimates,high,Gold prices plunge as job growth exceeds economist estimates
+2021-09-16,fed_us_data,dollar,US retail sales surprise before Fed meeting,high,Gold price drops to lowest in a month after US retail data surprise
+2021-11-22,fed_us_data,dollar,hawkish Fed comments and faster tapering,high,Gold price drops to 2 week low as Fed opens door to faster tapering
+2022-02-11,geopolitics,fed_us_data,headlines mostly cover the prior day's CPI drop; rise not explained in headlines,low,Gold prices slip on chances of hefty US Fed rate hike
+2022-03-01,geopolitics,,Russia sanctions and flight to safety,high,Gold futures extend rise above 1900 as flight to havens continues amid Russia's attack on Ukraine
+2022-03-08,geopolitics,inflation,Ukraine war escalation and inflation fears push gold over 2000,high,Gold prices hit 2000 an ounce after investors pile into the safe haven asset as the Ukraine crisis worsens
+2022-03-09,geopolitics,market_mechanics,reversal from 20-month top as Ukraine fears ease,medium,Gold price falling from 20 month top amid Ukraine ease off
+2022-06-13,fed_us_data,dollar,hot CPI raises Fed hike bets and the dollar jumps,medium,Gold falters as US dollar's jump outshines haven appeal
+2022-10-03,fed_us_data,dollar,Treasury yields retreat and the dollar weakens,high,Gold extends its rally as treasury yields continue to retreat
+2022-11-04,fed_us_data,dollar,mixed jobs report stalls the dollar rally,high,Gold extends gains after US jobs data gives mixed signals
+2022-11-10,fed_us_data,,cooler CPI signals a Fed slowdown,high,Gold price jumps over 2 as US inflation data signals possible Fed slowdown
+2023-02-03,fed_us_data,dollar,strong jobs report,high,Gold falls on strong US jobs report
+2023-03-17,banking_stress,,US and European banking crisis,high,Gold price rally accelerates as banking crisis shock lingers
+2023-10-09,geopolitics,,Hamas attack on Israel,high,Gold gains as attack on Israel bolsters metal's safe haven status
+2023-10-13,geopolitics,,Israel-Hamas war escalation,high,Gold gains nearly 3 on safe haven inflows set for best week since March
+2023-12-04,market_mechanics,fed_us_data,spike to a record on rate-cut bets then sharp reversal,high,Gold drops after spiking to record high of 2130
+2023-12-13,fed_us_data,,dovish Fed decision,medium,Gold advances as yields weaken ahead of Fed verdict
+2024-03-01,fed_us_data,,core PCE confirms disinflation and yields fall,high,Gold surges as core PCE confirms disinflation
+2024-04-11,geopolitics,fed_us_data,Middle East tension outweighs hot CPI,medium,Gold surge continues as geopolitical tensions intensify in Middle East
+2024-04-22,geopolitics,,Middle East tensions ease,high,Gold retreats as fears of wider Middle East conflict subside
+2024-06-07,fed_us_data,central_bank_buying,strong jobs report plus China pausing reserve purchases,high,Gold slides over 2 after strong jobs data dims rate cut prospects; China halting reserves buying
+2024-11-06,us_politics_trade,dollar,Trump election win lifts the dollar and yields,high,Gold falls below 2700 as bond yields surge on Trump return
+2024-11-11,us_politics_trade,dollar,post-election dollar strength,high,Gold drops over 2 as dollar strengthens
+2024-11-25,geopolitics,us_politics_trade,Israel-Hezbollah ceasefire report and Treasury secretary pick,high,Gold tumbles 3 on reports of Israel-Hezbollah ceasefire and US Treasury pick
+2025-04-04,us_politics_trade,market_mechanics,tariff shock market selloff forces liquidation,high,Gold falls as traders liquidate positions amid wider market selloffs
+2025-04-09,us_politics_trade,dollar,tariffs take effect and the trade war escalates,high,Gold surges on recession fears amid trade war escalation
+2025-04-16,us_politics_trade,dollar,US-China trade fight drives a record,high,Gold hits record above 3300 as trade tensions fuel rally
+2025-04-21,us_politics_trade,dollar,trade war worries and a weak dollar,high,Gold hits record high on trade war woes and weak dollar
+2025-09-02,fed_us_data,,Fed rate-cut bets,high,Gold soars past 3500 on hopes of US rate cuts
+2025-10-13,us_politics_trade,,US-China trade tensions,high,Gold extends record rally as US-China trade tensions rattle markets
+2025-10-20,us_politics_trade,market_mechanics,US-China tensions plus festival demand at a record,medium,World economy latest: gold soars amid US-China tensions
+2025-10-21,market_mechanics,us_politics_trade,profit taking after a record as US-China tensions ease,high,Gold plunges nearly 5 as dollar surges and traders cash out after record high
+2025-12-29,market_mechanics,,CME raises margin requirements and profit taking,high,Surging silver and gold slide after CME raises margin requirements
+2026-01-20,us_politics_trade,,Greenland tariff threats,high,Gold rises to record high after Trump's Greenland tariff threats
+2026-01-28,us_politics_trade,dollar,dollar slides after presidential comments on the dollar,high,Gold hits record above 5280 as Trump dollar comments aid rally
+2026-01-30,fed_us_data,market_mechanics,hawkish Fed chair pick firms the dollar after a record run,high,Gold retreats after Trump's Fed chair choice firms dollar
+2026-02-03,market_mechanics,,dip buyers after the historic selloff,high,Gold rises over 5 after historic sell off
+2026-08-05,geopolitics,inflation,US-Iran deal hopes lower oil and inflation and rate fears,high,Gold rises 3 toward 4200 as Hormuz deal hopes ease inflation concerns
+2026-09-28,geopolitics,fed_us_data,Hormuz standoff lifts oil and Fed hike bets,high,Gold tumbles 4 to seven week low as oil dollar and yields climb

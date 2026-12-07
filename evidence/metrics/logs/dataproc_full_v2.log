@@ -1,0 +1,122 @@
+Copying file://spark/radar_batch.py to gs://adsp32030-adsp32030/gdelt/code/radar/radar_batch.py
+Copying file://spark/radar_rules.py to gs://adsp32030-adsp32030/gdelt/code/radar/radar_rules.py
+  
+......
+
+Average throughput: 828.5kiB/s
+22:18:38 creating cluster radar (1 + 6 x n2-standard-4)
+.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................done.
+Created [https://dataproc.googleapis.com/v1/projects/adsp32030/regions/us-central1/clusters/radar] Cluster placed in zone [us-central1-a].
+22:22:10 submitting radar-full-20261206-222210: gs://adsp32030-adsp32030/gdelt/radar/month=*/*.parquet -> gs://adsp32030-adsp32030/gdelt/radar_out/full_v2
+[A_parse] 3073.9s
+[A_stats] 27.8s
+[A_unmapped] 12.0s
+[B_dedupe] 3589.5s
+[C_aggregate] 176.5s
+[D_zscore] 58.9s
+[E_count_outputs] 8.0s
+=== funnel ===
+1_raw_rows                          109,002,641
+2_parsed_timestamp                  109,002,641
+3_after_url_dedupe                  109,002,641
+4_after_syndication_dedupe           93,766,147
+=== stats ===
+{
+ "parse_stats": {
+  "raw": 109002641,
+  "parsed": 109002641,
+  "no_title": 394567,
+  "no_location": 23144694,
+  "no_country": 23161758,
+  "no_grid_cell": 51791679,
+  "no_topic": 15033137,
+  "words_100plus": 98532713,
+  "countries_per_article": 1.6709956871595433,
+  "topics_per_article": 3.660455786571263
+ },
+ "unmapped_fips": {
+  "OS": 442934,
+  "OC": 27998,
+  "NT": 1538,
+  "PG": 1278,
+  "PF": 704,
+  "TE": 31,
+  "BQ": 22,
+  "IP": 18,
+  "CR": 4,
+  "GO": 2,
+  "EU": 2,
+  "BS": 1
+ },
+ "output_rows": {
+  "global_day": 371,
+  "country_day": 1541350,
+  "country_hour": 19681747,
+  "grid_day": 1710419,
+  "grid_hour": 10353606,
+  "grid_day_topic": 17145548,
+  "top_articles": 1411340,
+  "z_country_topic": 1775606,
+  "z_country": 89040,
+  "z_grid": 4611159
+ },
+ "stage_seconds": {
+  "A_parse": 3073.9,
+  "A_stats": 27.8,
+  "A_unmapped": 12.0,
+  "B_dedupe": 3589.5,
+  "C_aggregate": 176.5,
+  "D_zscore": 58.9,
+  "E_count_outputs": 8.0
+ },
+ "duration_s": 6954.2,
+ "syndicated_copies_removed": 15236494
+}
+Job [radar-full-20261206-222210] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-us-central1-339423295626-nzbyjp0y/google-cloud-dataproc-metainfo/a4691992-2588-415f-94ba-12b8cca7a09a/jobs/radar-full-20261206-222210/
+driverOutputResourceUri: gs://dataproc-staging-us-central1-339423295626-nzbyjp0y/google-cloud-dataproc-metainfo/a4691992-2588-415f-94ba-12b8cca7a09a/jobs/radar-full-20261206-222210/driveroutput
+jobUuid: 3bd18aa2-bc37-3ec1-a732-e4e73f5f44af
+placement:
+  clusterName: radar
+  clusterUuid: a4691992-2588-415f-94ba-12b8cca7a09a
+pysparkJob:
+  args:
+  - --input
+  - gs://adsp32030-adsp32030/gdelt/radar/month=*/*.parquet
+  - --format
+  - parquet
+  - --out
+  - gs://adsp32030-adsp32030/gdelt/radar_out/full_v2
+  mainPythonFileUri: gs://adsp32030-adsp32030/gdelt/code/radar/radar_batch.py
+  properties:
+    spark.sql.adaptive.enabled: 'true'
+    spark.sql.shuffle.partitions: '72'
+  pythonFileUris:
+  - gs://adsp32030-adsp32030/gdelt/code/radar/radar_rules.py
+reference:
+  jobId: radar-full-20261206-222210
+  projectId: adsp32030
+status:
+  state: DONE
+  stateStartTime: '2026-12-07T06:18:38.664104Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-07T04:22:11.595013Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-07T04:22:11.682224Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-07T04:22:12.127261Z'
+yarnApplications:
+- memoryMbSeconds: '412003808'
+  name: radar_batch
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://radar-m.us-central1-a.c.adsp32030.internal.:8088/proxy/application_1796617268456_0001/
+  vcoreSeconds: '121665'
+Copying gs://adsp32030-adsp32030/gdelt/radar_out/full_v2/_stats_1796617356/part-00000 to file://evidence/metrics/spark_stats/radar-full-20261206-222210.json
+  
+...
+logged evidence/metrics/spark_stats/radar-full-20261206-222210.json
+00:18:52 done: radar-full-20261206-222210  6994s  54.4 vCPU-h  ~$3.26

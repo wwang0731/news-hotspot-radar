@@ -1,0 +1,151 @@
+{
+ "atlas_doc": {
+  "_id": "PAK|2026-12-06",
+  "iso3": "PAK",
+  "day": "2026-12-06 00:00:00",
+  "n": 1024,
+  "n_global": 157768,
+  "share": 0.00649054307590893,
+  "z": 3.279897956921049,
+  "dz": -5.55043679974869,
+  "base_mean": 0.003444465344995198,
+  "base_sd": 0.0009287111278831333,
+  "base_volume": 783.4833333333333,
+  "topics": [
+   {
+    "topic": "climate_environment",
+    "n": 466,
+    "share": 0.455078125,
+    "z": 6.157363666772471,
+    "dz": -3.842636333227529,
+    "base_mean": 0.09697199680885937,
+    "base_sd": 0.05815900238662539,
+    "tone": -5.678364662506939
+   },
+   {
+    "topic": "migration",
+    "n": 426,
+    "share": 0.416015625,
+    "z": 5.481403199519929,
+    "dz": 3.2700688034265255,
+    "base_mean": 0.21285575325022574,
+    "base_sd": 0.037063478885765486,
+    "tone": -5.501647511195845
+   },
+   {
+    "topic": "terrorism",
+    "n": 525,
+    "share": 0.5126953125,
+    "z": 4.891146565441991,
+    "dz": -3.3914151771577785,
+    "base_mean": 0.15687433799305575,
+    "base_sd": 0.07274796813920262,
+    "tone": -6.020166248636543
+   }
+  ]
+ },
+ "atlas_sizes": {
+  "country_day": {
+   "docs": 20273,
+   "data_mb": 51.9,
+   "index_mb": 1.9
+  },
+  "articles": {
+   "docs": 144199,
+   "data_mb": 73.2,
+   "index_mb": 31.3
+  },
+  "grid_day": {
+   "docs": 37850,
+   "data_mb": 5.8,
+   "index_mb": 2.8
+  },
+  "live_country_15m": {
+   "docs": 10789,
+   "data_mb": 3.0,
+   "index_mb": 1.0
+  },
+  "live_grid_hour": {
+   "docs": 27668,
+   "data_mb": 2.5,
+   "index_mb": 1.0
+  },
+  "base_cell_hod": {
+   "docs": 1931,
+   "data_mb": 1.2,
+   "index_mb": 0.1
+  },
+  "briefs": {
+   "docs": 10,
+   "data_mb": 0.0,
+   "index_mb": 0.0
+  }
+ },
+ "mongo_explain": {
+  "query": "db.country_day.find({day: ISODate('2026-12-06'), z: {$ne: null}}).sort({z: -1, n: -1}).limit(10)",
+  "index_used": true,
+  "nReturned": 10,
+  "totalKeysExamined": 177,
+  "totalDocsExamined": 175,
+  "executionTimeMillis": 10,
+  "collection_docs": 20273
+ },
+ "atlas_search": {
+  "pipeline": "$search(title_search, 'earthquake') \u2192 $unwind countries \u2192 $group \u2192 $sort",
+  "top_countries": [
+   [
+    "VUT",
+    11
+   ],
+   [
+    "MEX",
+    7
+   ],
+   [
+    "GUM",
+    4
+   ],
+   [
+    "JPN",
+    4
+   ],
+   [
+    "CAN",
+    4
+   ]
+  ],
+  "ms": 55
+ },
+ "duckdb_window": {
+  "sql": "SELECT iso3, day, share,\n       avg(share)        OVER w AS base_mean,\n       stddev_samp(share) OVER w AS base_sd\nFROM (SELECT iso3, day, n_country / n_global AS share FROM z_country)\nWINDOW w AS (PARTITION BY iso3 ORDER BY day ROWS BETWEEN 60 PRECEDING AND 1 PRECEDING)\nQUALIFY day = (SELECT max(day) FROM z_country) - INTERVAL 1 DAY\nORDER BY (share - base_mean) / nullif(base_sd, 0) DESC NULLS LAST LIMIT 5",
+  "ms": 285,
+  "rows_scanned": 89040,
+  "result": [
+   [
+    "PAK",
+    "2026-12-05",
+    8.83
+   ],
+   [
+    "GMB",
+    "2026-12-05",
+    8.0
+   ],
+   [
+    "BRN",
+    "2026-12-05",
+    5.38
+   ],
+   [
+    "QAT",
+    "2026-12-05",
+    4.84
+   ],
+   [
+    "VCT",
+    "2026-12-05",
+    4.3
+   ]
+  ]
+ }
+}

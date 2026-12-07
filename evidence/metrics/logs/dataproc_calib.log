@@ -1,0 +1,117 @@
+Copying file://spark/radar_batch.py to gs://adsp32030-adsp32030/gdelt/code/radar/radar_batch.py
+Copying file://spark/radar_rules.py to gs://adsp32030-adsp32030/gdelt/code/radar/radar_rules.py
+  
+......
+
+Average throughput: 2.3MiB/s
+16:38:47 creating cluster radar (1 + 7 x n2-standard-4)
+.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................done.
+Created [https://dataproc.googleapis.com/v1/projects/adsp32030/regions/us-central1/clusters/radar] Cluster placed in zone [us-central1-b].
+16:41:54 submitting radar-calib-20261206-164154: gs://adsp32030-adsp32030/gdelt/radar/month=2026-11/*.parquet -> gs://adsp32030-adsp32030/gdelt/radar_out/calib_2026-11
+[A_parse] 229.0s
+[A_stats] 4.6s
+[A_unmapped] 3.5s
+[B_dedupe] 143.2s
+[C_aggregate] 57.0s
+[D_zscore] 15.3s
+[E_count_outputs] 6.2s
+=== funnel ===
+1_raw_rows                            8,006,377
+2_parsed_timestamp                    8,006,377
+3_after_url_dedupe                    8,006,377
+4_after_syndication_dedupe            6,921,210
+=== stats ===
+{
+ "parse_stats": {
+  "raw": 8006377,
+  "parsed": 8006377,
+  "no_title": 24569,
+  "no_location": 1671525,
+  "no_country": 1672453,
+  "no_grid_cell": 3379059,
+  "no_topic": 1076209,
+  "words_100plus": 7248820,
+  "countries_per_article": 1.638542626708685,
+  "topics_per_article": 3.6892766853222123
+ },
+ "unmapped_fips": {
+  "OS": 34087,
+  "OC": 2017,
+  "NT": 96,
+  "PG": 26,
+  "PF": 22,
+  "IP": 6,
+  "BQ": 1
+ },
+ "output_rows": {
+  "global_day": 30,
+  "country_day": 141771,
+  "country_hour": 2389446,
+  "grid_day": 191812,
+  "grid_hour": 1389537,
+  "grid_day_topic": 2298791,
+  "top_articles": 130782,
+  "z_country_topic": 143430,
+  "z_country": 7200,
+  "z_grid": 338970
+ },
+ "stage_seconds": {
+  "A_parse": 229.0,
+  "A_stats": 4.6,
+  "A_unmapped": 3.5,
+  "B_dedupe": 143.2,
+  "C_aggregate": 57.0,
+  "D_zscore": 15.3,
+  "E_count_outputs": 6.2
+ },
+ "duration_s": 463.7,
+ "syndicated_copies_removed": 1085167
+}
+Job [radar-calib-20261206-164154] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-us-central1-339423295626-nzbyjp0y/google-cloud-dataproc-metainfo/9bfa98aa-9e12-48ae-9f55-3772b685e340/jobs/radar-calib-20261206-164154/
+driverOutputResourceUri: gs://dataproc-staging-us-central1-339423295626-nzbyjp0y/google-cloud-dataproc-metainfo/9bfa98aa-9e12-48ae-9f55-3772b685e340/jobs/radar-calib-20261206-164154/driveroutput
+jobUuid: 3608bdf7-d306-3c30-96de-88abdc345108
+placement:
+  clusterName: radar
+  clusterUuid: 9bfa98aa-9e12-48ae-9f55-3772b685e340
+pysparkJob:
+  args:
+  - --input
+  - gs://adsp32030-adsp32030/gdelt/radar/month=2026-11/*.parquet
+  - --format
+  - parquet
+  - --out
+  - gs://adsp32030-adsp32030/gdelt/radar_out/calib_2026-11
+  mainPythonFileUri: gs://adsp32030-adsp32030/gdelt/code/radar/radar_batch.py
+  properties:
+    spark.sql.adaptive.enabled: 'true'
+    spark.sql.shuffle.partitions: '84'
+  pythonFileUris:
+  - gs://adsp32030-adsp32030/gdelt/code/radar/radar_rules.py
+reference:
+  jobId: radar-calib-20261206-164154
+  projectId: adsp32030
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T22:50:08.162540Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T22:41:55.823219Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T22:41:55.907791Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T22:41:56.268574Z'
+yarnApplications:
+- memoryMbSeconds: '36598170'
+  name: radar_batch
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://radar-m.us-central1-b.c.adsp32030.internal.:8088/proxy/application_1796596868747_0001/
+  vcoreSeconds: '10795'
+Copying gs://adsp32030-adsp32030/gdelt/radar_out/calib_2026-11/_stats_1796596939/part-00000 to file://evidence/metrics/spark_stats/radar-calib-20261206-164154.json
+  
+...
+logged evidence/metrics/spark_stats/radar-calib-20261206-164154.json
+16:50:19 done: radar-calib-20261206-164154  500s  4.44 vCPU-h  ~$0.27

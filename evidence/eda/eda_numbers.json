@@ -1,0 +1,26 @@
+{
+ "daily_articles_median": 269181,
+ "weekend_vs_weekday": 0.615,
+ "countries_with_articles": 240,
+ "usa_share_of_articles": 0.108,
+ "countries_in_1pct_plus_of_articles": 22,
+ "syndicated copies removed": 0.1398,
+ "no location at all": 0.2123,
+ "no city/region point (no grid cell)": 0.4751,
+ "no topic group matched": 0.1379,
+ "no page title": 0.0036,
+ "exact duplicate URL": 0.0,
+ "z_rows": 59592,
+ "z_ge2_share": 0.0473,
+ "z_capped_10": 103,
+ "countries_below_floor": 65,
+ "corr_logvolume_spikedays": 0.167,
+ "usa_share_00utc": 0.1901,
+ "usa_share_09utc": 0.0678,
+ "hourly_share_swing_max_over_min": {
+  "USA": 2.98,
+  "GBR": 2.51,
+  "IND": 3.55,
+  "AUS": 5.13
+ }
+}

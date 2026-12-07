@@ -1,0 +1,119 @@
+Copying file://spark/radar_batch.py to gs://adsp32030-adsp32030/gdelt/code/radar/radar_batch.py
+Copying file://spark/radar_rules.py to gs://adsp32030-adsp32030/gdelt/code/radar/radar_rules.py
+  
+......
+
+Average throughput: 1.6MiB/s
+16:50:31 submitting radar-full-20261206-165031: gs://adsp32030-adsp32030/gdelt/radar/month=*/*.parquet -> gs://adsp32030-adsp32030/gdelt/radar_out/full
+[A_parse] 1878.8s
+[A_stats] 25.3s
+[A_unmapped] 10.3s
+[B_dedupe] 1364.5s
+[C_aggregate] 206.5s
+[D_zscore] 51.0s
+[E_count_outputs] 7.4s
+=== funnel ===
+1_raw_rows                          109,002,641
+2_parsed_timestamp                  109,002,641
+3_after_url_dedupe                  109,002,641
+4_after_syndication_dedupe           93,766,147
+=== stats ===
+{
+ "parse_stats": {
+  "raw": 109002641,
+  "parsed": 109002641,
+  "no_title": 394567,
+  "no_location": 23144694,
+  "no_country": 23161758,
+  "no_grid_cell": 46409749,
+  "no_topic": 15033137,
+  "words_100plus": 98532713,
+  "countries_per_article": 1.6709956871595433,
+  "topics_per_article": 3.660455786571263
+ },
+ "unmapped_fips": {
+  "OS": 442934,
+  "OC": 27998,
+  "NT": 1538,
+  "PG": 1278,
+  "PF": 704,
+  "TE": 31,
+  "BQ": 22,
+  "IP": 18,
+  "CR": 4,
+  "EU": 2,
+  "GO": 2,
+  "BS": 1
+ },
+ "output_rows": {
+  "global_day": 371,
+  "country_day": 1747544,
+  "country_hour": 29576229,
+  "grid_day": 2388965,
+  "grid_hour": 17850423,
+  "grid_day_topic": 28576652,
+  "top_articles": 1614196,
+  "z_country_topic": 1785252,
+  "z_country": 89411,
+  "z_grid": 5217744
+ },
+ "stage_seconds": {
+  "A_parse": 1878.8,
+  "A_stats": 25.3,
+  "A_unmapped": 10.3,
+  "B_dedupe": 1364.5,
+  "C_aggregate": 206.5,
+  "D_zscore": 51.0,
+  "E_count_outputs": 7.4
+ },
+ "duration_s": 3550.1,
+ "syndicated_copies_removed": 15236494
+}
+Job [radar-full-20261206-165031] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-us-central1-339423295626-nzbyjp0y/google-cloud-dataproc-metainfo/9bfa98aa-9e12-48ae-9f55-3772b685e340/jobs/radar-full-20261206-165031/
+driverOutputResourceUri: gs://dataproc-staging-us-central1-339423295626-nzbyjp0y/google-cloud-dataproc-metainfo/9bfa98aa-9e12-48ae-9f55-3772b685e340/jobs/radar-full-20261206-165031/driveroutput
+jobUuid: e5fd8f93-1189-3cee-8fa3-97100f4832c6
+placement:
+  clusterName: radar
+  clusterUuid: 9bfa98aa-9e12-48ae-9f55-3772b685e340
+pysparkJob:
+  args:
+  - --input
+  - gs://adsp32030-adsp32030/gdelt/radar/month=*/*.parquet
+  - --format
+  - parquet
+  - --out
+  - gs://adsp32030-adsp32030/gdelt/radar_out/full
+  mainPythonFileUri: gs://adsp32030-adsp32030/gdelt/code/radar/radar_batch.py
+  properties:
+    spark.sql.adaptive.enabled: 'true'
+    spark.sql.shuffle.partitions: '84'
+  pythonFileUris:
+  - gs://adsp32030-adsp32030/gdelt/code/radar/radar_rules.py
+reference:
+  jobId: radar-full-20261206-165031
+  projectId: adsp32030
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T23:50:03.060928Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T22:50:32.291752Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T22:50:32.397145Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T22:50:32.690326Z'
+yarnApplications:
+- memoryMbSeconds: '316498174'
+  name: radar_batch
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://radar-m.us-central1-b.c.adsp32030.internal.:8088/proxy/application_1796596868747_0002/
+  vcoreSeconds: '93458'
+Copying gs://adsp32030-adsp32030/gdelt/radar_out/full/_stats_1796597444/part-00000 to file://evidence/metrics/spark_stats/radar-full-20261206-165031.json
+  
+......
+logged evidence/metrics/spark_stats/radar-full-20261206-165031.json
+17:50:16 done: radar-full-20261206-165031  3575s  31.78 vCPU-h  ~$1.9

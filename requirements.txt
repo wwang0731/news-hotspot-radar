@@ -1,0 +1,12 @@
+pandas
+pyarrow
+duckdb
+yfinance
+scikit-learn
+matplotlib
+tabulate
+pyspark==3.5.*
+pymongo
+python-dotenv
+streamlit
+altair

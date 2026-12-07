@@ -1,0 +1,69 @@
+ts_utc,stage,tool,job_id,input_bytes,output_bytes,rows_in,rows_out,duration_s,vcpu_hours,est_cost_usd,notes
+2026-12-06T22:27:49Z,verify_sample_python_vs_spark,python+duckdb,,,,1348,1027,,,,all match; 7 totals + 139 countries + 1819 country-topic cells compared; file 20261102223000.gkg.csv
+2026-12-06T22:28:18Z,verify_sample_python_vs_spark,python+duckdb,,,,1348,1027,,,,all match; 7 totals + 139 countries + 1775 country-topic cells compared; file 20261102223000.gkg.csv
+2026-12-06T22:29:10Z,test_zscore_synthetic,spark,,,,103453,,17.14,,,"90 synthetic days, spike 80 Berlin protest articles on day 75; FAILED: DEU protest_unrest: z on spike day >= 4 and the largest of all days; DEU total: z on spike day >= 4 and the largest of all days; Berlin cell: z on spike day >= 4 and the largest of all days; day after spike: dz < 0 (peaked); Spark z == pandas z (max abs diff nan)"
+2026-12-06T22:29:41Z,test_zscore_synthetic,spark,,,,103453,,17.0,,,"90 synthetic days, spike 80 Berlin protest articles on day 75; FAILED: DEU protest_unrest: z on spike day >= 4 and the largest of all days; Spark z == pandas z (max abs diff 4.00e-15)"
+2026-12-06T22:30:11Z,test_zscore_synthetic,spark,,,,103453,,17.0,,,"90 synthetic days, spike 80 Berlin protest articles on day 75; all checks pass"
+2026-12-06T22:30:25Z,verify_sample_python_vs_spark,python+duckdb,,,,1348,1027,,,,all match; 7 totals + 139 countries + 1775 country-topic cells compared; file 20261102223000.gkg.csv
+2026-12-06T22:30:25Z,spark_batch_local_sample,spark,,,,1348,1027,4.8,,,"local[4], 1 raw 15-min file 20261102223000, 18.3 MB | funnel: 1_raw_rows=1348; 2_parsed_timestamp=1348; 3_after_url_dedupe=1348; 4_after_syndication_dedupe=1027"
+2026-12-06T22:30:25Z,spark_batch_local_sample:A_parse,spark,,,,,,1.5,,,
+2026-12-06T22:30:25Z,spark_batch_local_sample:A_stats,spark,,,,,,0.2,,,
+2026-12-06T22:30:25Z,spark_batch_local_sample:A_unmapped,spark,,,,,,0.2,,,
+2026-12-06T22:30:25Z,spark_batch_local_sample:B_dedupe,spark,,,,,,0.5,,,
+2026-12-06T22:30:25Z,spark_batch_local_sample:C_aggregate,spark,,,,,,1.0,,,
+2026-12-06T22:30:25Z,spark_batch_local_sample:D_zscore,spark,,,,,,0.8,,,
+2026-12-06T22:30:25Z,spark_batch_local_sample:E_count_outputs,spark,,,,,,0.4,,,
+2026-12-06T22:31:17Z,bq_dry_run_radar_7cols,bigquery,,229330337098,,,,,,0,"dry run 2025-12-01..2026-12-06, 13 monthly queries, 7 cols; inside Dec free 1 TiB (list price would be $1.30)"
+2026-12-06T22:37:03Z,bq_export_radar,bigquery,bqjob_r73b237e6fa13f413_000001a24d80d34a_1,19548888345,,,9535968,4.5,,0,month=2025-12; billed 19549650944 B (free tier; list $0.11); slot_ms 591716; files 274
+2026-12-06T22:37:10Z,bq_export_radar,bigquery,bqjob_r1231ccee96e507f_000001a24d80ef57_1,19951058223,,,9615098,4.4,,0,month=2026-01; billed 19951255552 B (free tier; list $0.11); slot_ms 656906; files 281
+2026-12-06T22:37:17Z,bq_export_radar,bigquery,bqjob_r3ffa3e12417dff51_000001a24d810b12_1,18206158044,,,8918982,4.4,,0,month=2026-02; billed 18206425088 B (free tier; list $0.10); slot_ms 602684; files 236
+2026-12-06T22:37:24Z,bq_export_radar,bigquery,bqjob_r2511831e21fcdf52_000001a24d812691_1,20505043851,,,9823730,4.5,,0,month=2026-03; billed 20505952256 B (free tier; list $0.12); slot_ms 686007; files 277
+2026-12-06T22:37:31Z,bq_export_radar,bigquery,bqjob_r2a456684c11d1c3f_000001a24d8141a6_1,19090810470,,,9261960,4.7,,0,month=2026-04; billed 19091423232 B (free tier; list $0.11); slot_ms 615702; files 261
+2026-12-06T22:37:38Z,bq_export_radar,bigquery,bqjob_r728cb62fe591edc6_000001a24d815cfd_1,19229265179,,,9218709,4.8,,0,month=2026-05; billed 19229835264 B (free tier; list $0.11); slot_ms 589347; files 267
+2026-12-06T22:37:44Z,bq_export_radar,bigquery,bqjob_r4f2a892bafebc615_000001a24d8177b6_1,18961884683,,,9061962,4.2,,0,month=2026-06; billed 18962448384 B (free tier; list $0.11); slot_ms 548498; files 255
+2026-12-06T22:37:51Z,bq_export_radar,bigquery,bqjob_r16095672b994ec75_000001a24d819405_1,18986515674,,,8973016,4.0,,0,month=2026-07; billed 18986565632 B (free tier; list $0.11); slot_ms 556044; files 272
+2026-12-06T22:37:58Z,bq_export_radar,bigquery,bqjob_r576142d8c4bc00b7_000001a24d81afef_1,17922622572,,,8357045,4.0,,0,month=2026-08; billed 17923309568 B (free tier; list $0.10); slot_ms 517379; files 269
+2026-12-06T22:38:05Z,bq_export_radar,bigquery,bqjob_r526b0a032e51b9d1_000001a24d81c6fc_1,17716112748,,,8215662,4.2,,0,month=2026-09; billed 17716740096 B (free tier; list $0.10); slot_ms 552877; files 266
+2026-12-06T22:38:12Z,bq_export_radar,bigquery,bqjob_r6fa5ba19f1e5062_000001a24d81e340_1,18206244619,,,8319212,4.0,,0,month=2026-10; billed 18206425088 B (free tier; list $0.10); slot_ms 559894; files 255
+2026-12-06T22:38:19Z,bq_export_radar,bigquery,bqjob_r5d0f96e483ab24ee_000001a24d81fdbc_1,17378146387,,,8006377,4.8,,0,month=2026-11; billed 17379098624 B (free tier; list $0.10); slot_ms 484501; files 258
+2026-12-06T22:38:24Z,bq_export_radar,bigquery,bqjob_r4405a1c3a0d34814_000001a24d821867_1,3628728177,,,1694920,2.8,,0,month=2026-12; billed 3629121536 B (free tier; list $0.02); slot_ms 100018; files 63
+2026-12-06T22:38:45Z,gcs_radar_export_size,gcs,,,81272681873,,109002631,,,,"gs://adsp32030-adsp32030/gdelt/radar: 13 month folders, 3234 parquet files; ~$0.054/day at $0.02/GB-month"
+2026-12-06T22:50:19Z,dataproc_radar_calib,spark,radar-calib-20261206-164154,,,8006377,6921210,463.7,,,"1+7 n2-standard-4; job wall 500s; 4.44 vCPU-h; ~$0.27 list; in 5987986388 B, out 3559255348 B | funnel: 1_raw_rows=8006377; 2_parsed_timestamp=8006377; 3_after_url_dedupe=8006377; 4_after_syndication_dedupe=6921210"
+2026-12-06T22:50:19Z,dataproc_radar_calib:A_parse,spark,radar-calib-20261206-164154,,,,,229.0,,,
+2026-12-06T22:50:19Z,dataproc_radar_calib:A_stats,spark,radar-calib-20261206-164154,,,,,4.6,,,
+2026-12-06T22:50:19Z,dataproc_radar_calib:A_unmapped,spark,radar-calib-20261206-164154,,,,,3.5,,,
+2026-12-06T22:50:19Z,dataproc_radar_calib:B_dedupe,spark,radar-calib-20261206-164154,,,,,143.2,,,
+2026-12-06T22:50:19Z,dataproc_radar_calib:C_aggregate,spark,radar-calib-20261206-164154,,,,,57.0,,,
+2026-12-06T22:50:19Z,dataproc_radar_calib:D_zscore,spark,radar-calib-20261206-164154,,,,,15.3,,,
+2026-12-06T22:50:19Z,dataproc_radar_calib:E_count_outputs,spark,radar-calib-20261206-164154,,,,,6.2,,,
+2026-12-06T23:50:16Z,dataproc_radar_full,spark,radar-full-20261206-165031,,,109002641,93766147,3550.1,,,"1+7 n2-standard-4; job wall 3575s; 31.78 vCPU-h; ~$1.9 list; in 81272681873 B, out 48590012966 B | funnel: 1_raw_rows=109002641; 2_parsed_timestamp=109002641; 3_after_url_dedupe=109002641; 4_after_syndication_dedupe=93766147"
+2026-12-06T23:50:16Z,dataproc_radar_full:A_parse,spark,radar-full-20261206-165031,,,,,1878.8,,,
+2026-12-06T23:50:16Z,dataproc_radar_full:A_stats,spark,radar-full-20261206-165031,,,,,25.3,,,
+2026-12-06T23:50:16Z,dataproc_radar_full:A_unmapped,spark,radar-full-20261206-165031,,,,,10.3,,,
+2026-12-06T23:50:16Z,dataproc_radar_full:B_dedupe,spark,radar-full-20261206-165031,,,,,1364.5,,,
+2026-12-06T23:50:16Z,dataproc_radar_full:C_aggregate,spark,radar-full-20261206-165031,,,,,206.5,,,
+2026-12-06T23:50:16Z,dataproc_radar_full:D_zscore,spark,radar-full-20261206-165031,,,,,51.0,,,
+2026-12-06T23:50:16Z,dataproc_radar_full:E_count_outputs,spark,radar-full-20261206-165031,,,,,7.4,,,
+2026-12-06T23:51:11Z,reconcile_bq_vs_spark_rows,bigquery+spark,,,,109002641,109002641,,,,sum of 13 EXPORT DATA rowCounts == Spark funnel step 1 (exact match). Corrects typo 109002631 in the gcs_radar_export_size row.
+2026-12-06T23:51:11Z,gcs_radar_out_full_size,gcs,,,48590012966,,,,,,gs://.../gdelt/radar_out/full (incl. _parsed and articles)
+2026-12-06T23:51:11Z,dataproc_cluster_lifetime_estimate,dataproc,,,,,,,46.4,2.78,"cluster radar 1+7 n2-standard-4 from 16:38 create to ~18:05 auto-delete (15 min idle), calib + full jobs; list price, paid from credits"
+2026-12-07T00:35:11Z,eda_charts,duckdb+matplotlib,,,,,,0.6,,,6 charts in evidence/eda; key numbers in eda_numbers.json
+2026-12-07T00:35:28Z,eda_charts,duckdb+matplotlib,,,,,,0.6,,,6 charts in evidence/eda; key numbers in eda_numbers.json
+2026-12-07T00:35:38Z,eda_charts,duckdb+matplotlib,,,,,,0.6,,,6 charts in evidence/eda; key numbers in eda_numbers.json
+2026-12-07T00:35:51Z,eda_charts,duckdb+matplotlib,,,,,,0.6,,,6 charts in evidence/eda; key numbers in eda_numbers.json
+2026-12-07T00:36:01Z,eda_charts,duckdb+matplotlib,,,,,,0.6,,,6 charts in evidence/eda; key numbers in eda_numbers.json
+2026-12-07T00:37:38Z,atlas_cleanup,mongodb,,,,,,,,,"user-approved: dropped shop + shop_raw (2 x 397k docs) after backup to gs://adsp32030-adsp32030/backup/atlas_2026-12-06/ (8 bson.gz, counts verified)"
+2026-12-07T00:40:42Z,vm_create,compute,,,,,,,,,"radar-vm e2-standard-2 us-central1-b, 40 GB pd, static IP radar-vm-ip; list ~$0.067/h + static IP"
+2026-12-07T04:10:44Z,atlas_cleanup,gcs,,,,,,,,,user asked: deleted the shop/shop_raw backup in gs://.../backup/atlas_2026-12-06/ (no copy kept)
+2026-12-07T04:13:07Z,verify_sample_python_vs_spark,python+duckdb,,,,1348,1027,,,,all match; 7 totals + 67 countries + 579 country-topic cells compared; file 20261102223000.gkg.csv
+2026-12-07T04:13:37Z,test_zscore_synthetic,spark,,,,103453,,17.58,,,"90 synthetic days, spike 80 Berlin protest articles on day 75; FAILED: DEU protest_unrest: z on spike day >= 4 and the largest of all days; DEU total: z on spike day >= 4 and the largest of all days; Berlin cell: z on spike day >= 4 and the largest of all days; day after spike: dz < 0 (peaked); Spark z == pandas z (max abs diff nan)"
+2026-12-07T04:13:59Z,test_zscore_synthetic,spark,,,,103453,,17.51,,,"90 synthetic days, spike 80 Berlin protest articles on day 75; FAILED: DEU protest_unrest: z on spike day >= 4 and the largest of all days; DEU total: z on spike day >= 4 and the largest of all days; Berlin cell: z on spike day >= 4 and the largest of all days; day after spike: dz < 0 (peaked); Spark z == pandas z (max abs diff nan)"
+2026-12-07T04:14:44Z,test_zscore_synthetic,spark,,,,104698,,17.67,,,"90 synthetic days, spike 80 Berlin protest articles on day 75; all checks pass"
+2026-12-07T06:18:52Z,dataproc_radar_full,spark,radar-full-20261206-222210,,,109002641,93766147,6954.2,,,"1+6 n2-standard-4; job wall 6994s; 54.4 vCPU-h; ~$3.26 list; in 81272681873 B, out 48039251026 B | funnel: 1_raw_rows=109002641; 2_parsed_timestamp=109002641; 3_after_url_dedupe=109002641; 4_after_syndication_dedupe=93766147"
+2026-12-07T06:18:52Z,dataproc_radar_full:A_parse,spark,radar-full-20261206-222210,,,,,3073.9,,,
+2026-12-07T06:18:52Z,dataproc_radar_full:A_stats,spark,radar-full-20261206-222210,,,,,27.8,,,
+2026-12-07T06:18:52Z,dataproc_radar_full:A_unmapped,spark,radar-full-20261206-222210,,,,,12.0,,,
+2026-12-07T06:18:52Z,dataproc_radar_full:B_dedupe,spark,radar-full-20261206-222210,,,,,3589.5,,,
+2026-12-07T06:18:52Z,dataproc_radar_full:C_aggregate,spark,radar-full-20261206-222210,,,,,176.5,,,
+2026-12-07T06:18:52Z,dataproc_radar_full:D_zscore,spark,radar-full-20261206-222210,,,,,58.9,,,
+2026-12-07T06:18:52Z,dataproc_radar_full:E_count_outputs,spark,radar-full-20261206-222210,,,,,8.0,,,

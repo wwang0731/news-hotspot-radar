@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>News Radar - static mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#e8ecf2; --ink2:#9aa6b8; --panel:rgba(14,20,32,.92); --line:rgba(255,255,255,.12); --accent:#f47230; }
+  html,body { margin:0; height:100%; background:#000; color:var(--ink); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; overflow:hidden; }
+  #globe { position:fixed; inset:0; }
+  .bar { position:fixed; top:16px; left:16px; right:16px; display:flex; gap:12px; align-items:center; z-index:5; pointer-events:none; }
+  .bar > * { pointer-events:auto; }
+  .brand { font-weight:700; font-size:18px; letter-spacing:.2px; }
+  .brand small { display:block; font-weight:400; font-size:12px; color:var(--ink2); }
+  .seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); }
+  .seg button { background:none; border:0; color:var(--ink2); padding:7px 12px; font:inherit; cursor:pointer; }
+  .seg button.on { background:rgba(255,255,255,.12); color:var(--ink); }
+  .search { flex:0 1 320px; background:var(--panel); border:1px solid var(--line); border-radius:8px; color:var(--ink); padding:8px 12px; font:inherit; }
+  .spacer { flex:1; }
+  .live { font-size:12px; color:var(--ink2); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px; }
+  .live b { color:#3ccf7a; }
+  .list { position:fixed; left:16px; bottom:16px; width:260px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; z-index:5; }
+  .list h3, .panel h3 { margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--ink2); font-weight:600; }
+  .row { display:flex; justify-content:space-between; padding:5px 6px; border-radius:6px; cursor:pointer; }
+  .row:hover { background:rgba(255,255,255,.07); }
+  .row .z { color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .legend { position:fixed; right:16px; bottom:16px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:12px; color:var(--ink2); z-index:4; }
+  .ramp { width:180px; height:10px; border-radius:5px; margin:6px 0 2px; }
+  .ramp-l { display:flex; justify-content:space-between; }
+  .panel { position:fixed; top:72px; right:16px; bottom:16px; width:380px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; z-index:6; overflow:auto; transform:translateX(calc(100% + 40px)); transition:transform .25s; }
+  .panel.open { transform:none; }
+  .panel .x { position:absolute; top:12px; right:14px; cursor:pointer; color:var(--ink2); font-size:18px; }
+  .panel h2 { margin:0; font-size:22px; }
+  .panel .sub { color:var(--ink2); margin:2px 0 16px; }
+  .sec { margin:0 0 18px; }
+  .topic { display:grid; grid-template-columns:120px 1fr 44px; gap:8px; align-items:center; margin:4px 0; font-size:13px; }
+  .topic .b { height:8px; border-radius:4px; background:var(--accent); }
+  .topic .v { text-align:right; color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .art { display:block; color:var(--ink); text-decoration:none; padding:7px 0; border-top:1px solid var(--line); }
+  .art:hover { color:#fff; }
+  .art small { display:block; color:var(--ink2); }
+  .idea { border:1px dashed var(--line); border-radius:8px; padding:10px; color:var(--ink2); }
+  .tip { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:12px; color:var(--ink); }
+  .note { position:fixed; top:64px; left:16px; font-size:12px; color:var(--ink2); z-index:4; }
+</style>
+</head>
+<body>
+<div id="globe"></div>
+
+<div class="bar">
+  <div class="brand">News Radar<small>where the news is unusually hot today</small></div>
+  <div class="seg" id="win"><button>1h</button><button class="on">24h</button><button>7d</button></div>
+  <input class="search" id="q" placeholder="Search a topic, e.g. earthquake, election, protest">
+  <div class="spacer"></div>
+  <div class="live" id="live"><b>●</b> snapshot 2026-12-05 (static mockup)</div>
+</div>
+<div class="note" id="note"></div>
+
+<div class="list">
+  <h3>Hottest right now</h3>
+  <div id="hot"></div>
+</div>
+
+<div class="legend">
+  heat = how unusual (anomaly z), not how much
+  <div class="ramp" id="ramp"></div>
+  <div class="ramp-l"><span>normal</span><span>z 2</span><span>z ≥ 6</span></div>
+</div>
+
+<div class="panel" id="panel">
+  <span class="x" id="close">✕</span>
+  <h2 id="p-name"></h2>
+  <div class="sub" id="p-sub"></div>
+  <div class="sec"><h3>Rising topics</h3><div id="p-topics"></div></div>
+  <div class="sec"><h3>Last 30 days (articles a day)</h3><svg id="p-spark" width="344" height="80"></svg></div>
+  <div class="sec"><h3>Representative coverage</h3><div id="p-arts"></div></div>
+  <div class="sec"><h3>Video idea (Claude)</h3><div class="idea">One-sentence angle generated by Claude goes here (step 12-09).</div></div>
+</div>
+
+<script src="https://unpkg.com/globe.gl@2"></script>
+<script>
+const RAMP = ["#3b1d0e","#6e2f10","#a8420f","#e0560f","#f47230","#ff9a5c","#ffc9a3"];
+const zColor = z => { const t = Math.max(0, Math.min(1, z / 6)); return RAMP[Math.min(RAMP.length - 1, Math.floor(t * (RAMP.length - 1) + .5))]; };
+document.getElementById("ramp").style.background = `linear-gradient(90deg, ${RAMP.join(",")})`;
+const TOPIC = t => t.replace(/_/g, " ");
+
+Promise.all([
+  fetch("snapshot_2026-12-05.json").then(r => r.json()),
+  fetch("https://cdn.jsdelivr.net/gh/vasturiano/globe.gl/example/datasets/ne_110m_admin_0_countries.geojson").then(r => r.json())
+]).then(([snap, geo]) => {
+  const byIso = Object.fromEntries(snap.countries.map(c => [c.iso3, c]));
+  const nameOf = {};
+  geo.features.forEach(f => { nameOf[f.properties.ADM0_A3] = f.properties.NAME; });
+  Object.assign(nameOf, { VCT: "St Vincent & Grenadines", BHR: "Bahrain", SGP: "Singapore", MDV: "Maldives", GIB: "Gibraltar",
+    MLT: "Malta", HKG: "Hong Kong", MAC: "Macau", BRB: "Barbados", MUS: "Mauritius", XKX: "Kosovo" });
+
+  const heat = snap.grid.filter(g => g.z >= 1).map(g => ({ lat: g.lat + .5, lng: g.lon + .5, w: Math.min(g.z, 10) }));
+  const rings = snap.grid.filter(g => g.n >= 20).slice(0, 6).map(g => ({ lat: g.lat + .5, lng: g.lon + .5 }));
+
+  const globe = Globe()(document.getElementById("globe"))
+    .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-night.jpg")
+    .backgroundImageUrl("https://unpkg.com/three-globe/example/img/night-sky.png")
+    .heatmapsData([heat]).heatmapPointLat("lat").heatmapPointLng("lng").heatmapPointWeight("w")
+    .heatmapBandwidth(0.9).heatmapColorSaturation(1.6)
+    .heatmapColorFn(() => t => { const h = RAMP[Math.min(RAMP.length - 1, Math.floor(t * RAMP.length))];
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return `rgba(${r},${g},${b},${Math.min(1, t * 2.2).toFixed(3)})`; })
+    .ringsData(rings).ringColor(() => t => `rgba(255,154,92,${1 - t})`).ringMaxRadius(4).ringPropagationSpeed(2).ringRepeatPeriod(1400)
+    .polygonsData(geo.features.filter(f => f.properties.ISO_A2 !== "AQ"))
+    .polygonCapColor(() => "rgba(0,0,0,0)").polygonSideColor(() => "rgba(0,0,0,0)")
+    .polygonStrokeColor(() => "rgba(255,255,255,.10)").polygonAltitude(0.001)
+    .polygonLabel(f => { const c = byIso[f.properties.ADM0_A3];
+      return `<div class="tip"><b>${f.properties.NAME}</b><br>${c ? `${c.n.toLocaleString()} articles · z ${c.z}` : "no baseline yet"}</div>`; })
+    .onPolygonClick(f => open(f.properties.ADM0_A3))
+    .pointOfView({ lat: 30, lng: 55, altitude: 0.85 });
+  globe.controls().autoRotate = true; globe.controls().autoRotateSpeed = 0.35;
+  globe.renderer().domElement.addEventListener("pointerdown", () => globe.controls().autoRotate = false);
+  addEventListener("resize", () => globe.width(innerWidth).height(innerHeight));
+
+  document.getElementById("hot").innerHTML = snap.countries.slice(0, 8).map(c =>
+    `<div class="row" data-iso="${c.iso3}"><span>${nameOf[c.iso3] || c.iso3}</span><span class="z">z ${c.z.toFixed(1)}</span></div>`).join("");
+  document.querySelectorAll("#hot .row").forEach(r => r.onclick = () => open(r.dataset.iso));
+
+  function open(iso) {
+    const c = byIso[iso], d = snap.detail[iso];
+    document.getElementById("p-name").textContent = nameOf[iso] || iso;
+    document.getElementById("p-sub").textContent = c ? `${c.n.toLocaleString()} articles on ${snap.day} · ${c.pct}% of all coverage · z ${c.z} (${c.dz >= 0 ? "rising" : "cooling"})` : "no baseline for this country yet";
+    const tp = d ? d.topics.filter(t => t.z !== null).slice(0, 6) : [];
+    document.getElementById("p-topics").innerHTML = tp.length ? tp.map(t =>
+      `<div class="topic"><span>${TOPIC(t.topic)}</span><div class="b" style="width:${Math.max(4, Math.min(100, t.z / 6 * 100))}%"></div><span class="v">z ${t.z.toFixed(1)}</span></div>`).join("")
+      : `<div class="idea">Mockup has topic detail for the top 12 countries only; the live API serves every country.</div>`;
+    const s = d ? d.series : [];
+    const svg = document.getElementById("p-spark");
+    if (s.length) {
+      const mx = Math.max(...s.map(p => p.n)), W = 344, H = 70;
+      const pts = s.map((p, i) => `${i / (s.length - 1) * W},${H - p.n / mx * H + 5}`).join(" ");
+      svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="#257de0" stroke-width="2"/>` +
+        `<circle cx="${W}" cy="${H - s[s.length - 1].n / mx * H + 5}" r="4" fill="${zColor(c.z)}"/>`;
+    } else svg.innerHTML = "";
+    document.getElementById("p-arts").innerHTML = d ? d.articles.map(a =>
+      `<a class="art" href="${a.url}" target="_blank" rel="noopener">${a.title}<small>${a.source} · ${a.n_copies} outlets</small></a>`).join("") : "";
+    document.getElementById("panel").classList.add("open");
+    const lat = snap.grid.length ? null : null;
+    const f = geo.features.find(f => f.properties.ADM0_A3 === iso);
+    if (f) { const b = f.bbox || null; }
+  }
+  document.getElementById("close").onclick = () => document.getElementById("panel").classList.remove("open");
+  document.querySelectorAll("#win button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#win button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    document.getElementById("note").textContent = b.textContent === "24h" ? "" : `"${b.textContent}" window comes from the live API (not in this static snapshot)`;
+  });
+  document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter")
+    document.getElementById("note").textContent = `Search "${e.target.value}" will call /api/search (Atlas Search) and redraw the heat for that topic only`; });
+});
+</script>
+</body>
+</html>

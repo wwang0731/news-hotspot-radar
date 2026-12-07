@@ -1,0 +1,181 @@
+{
+ "method": "Claude (claude-opus-5-5) read the top headlines (by syndicated copies) of each country on the 24h hot list through the MongoDB MCP server in read-only mode (news_radar.articles, day >= 2026-12-06), then wrote what happened, whether the spike is a real event or a data artefact, and one \"why it matters\" note for a security / travel-risk team, citing only URLs it read. load_briefs.py rejects any brief whose cited URL is not in news_radar.articles for that country. human_check is left for the human reviewer (correct / partly / wrong).",
+ "hot_list": "GET /api/countries?window=24h at 2026-12-07 06:40 UTC (window 2026-12-06 05:30 to 2026-12-07 05:30 UTC)",
+ "briefs": [
+  {
+   "iso3": "GMB",
+   "day": "2026-12-07",
+   "z": 6.24,
+   "signal": "real event",
+   "what_happened": "Gambia held its presidential election (voters drop marbles, not ballots). Results came in by constituency through the night; Adama Barrow won a third term, which coverage calls controversial, with Ousainou Darboe narrowing the gap mid-count.",
+   "sources": [
+    "https://www.examiner.com.au/story/9404111/gambias-barrow-wins-third-term-as-president/",
+    "http://www.thegazette.com/news/world/polls-close-in-gambia-where-voters-use-marbles-not-ballots-and-president-barrow-seeks-a/article_f6c0896b-9cfa-5b68-8a13-49b1a7fbc5db.html",
+    "https://www.clickorlando.com/news/world/2026/12/06/president-adama-barrow-secures-controversial-third-term-in-gambias-election/",
+    "http://seneweb.com/fr/news/Afrique/gambie-adama-barrow-reelu-president-avec-309-774-voix_n_999005704.html"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "All facts in the cited titles: marbles, third term, 'controversial', Darboe narrowing the gap.",
+   "video_idea_v1": "Explainer: how a country votes with marbles, and why Barrow's third term is contested — a 6-minute 'small country, big precedent' piece.",
+   "watch": "Post-election tension: the opposition may dispute Barrow's contested third term. Check travel advice for staff in Banjul for the next 72 hours."
+  },
+  {
+   "iso3": "ISR",
+   "day": "2026-12-07",
+   "z": 3.46,
+   "signal": "real event",
+   "what_happened": "Two stories at once: opposition leader Gadi Eisenkot announced he has formed a new government, setting up Netanyahu's exit pending parliament approval; and an Israeli strike in Gaza City killed a top Hamas military commander (four dead).",
+   "sources": [
+    "https://www.romfordrecorder.co.uk/news/national/26793212.gadi-eisenkot-forms-new-israeli-government-parliament-approval/",
+    "https://kansaspublicradio.org/npr-news/2026-12-06/gadi-eisenkot-set-to-become-israels-next-prime-minister-heres-what-to-know",
+    "https://www.tspr.org/npr-news/2026-12-06/israeli-strike-kills-hamas-military-chief-in-gaza",
+    "https://www.thewestonmercury.co.uk/news/national/26792474.four-killed-gaza-air-strike-israel-says-targeted-top-hamas-militant/"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "Eisenkot government pending approval and 'four killed' strike on a Hamas military chief are both in the titles.",
+   "video_idea_v1": "'The end of the Netanyahu era?' — who Eisenkot is, what his coalition needs in the Knesset vote, and what changes for Gaza.",
+   "watch": "A change of government while strikes in Gaza continue: expect short-notice security alerts. Review travel and office security; no need to evacuate on this news alone."
+  },
+  {
+   "iso3": "CYP",
+   "day": "2026-12-07",
+   "z": 1.66,
+   "signal": "real event",
+   "what_happened": "Turkish Cypriots voted in northern Cyprus (turnout above 62%); early counts put the main opposition ahead. Greek-Cypriot press also mourned journalist Andreas Kannaouros.",
+   "sources": [
+    "https://kathimerini.com.cy/gr/politiki/katexomena-stis-kalpes-oi-toyrkokyprioi",
+    "https://www.haberler.com/haberler/kktcde-sandiklar-kapandi-ilk-sonuclar-gelmeye-20497760-haberi/",
+    "https://www.kathimerini.com.cy/gr/politiki/ekleisan-oi-kalpes-sta-katexomena-pano-apo-62-i-symmetoxi"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "Turnout >62% and opposition leading are in the titles (kathimerini, haberler).",
+   "video_idea_v1": "Short: what a change of government in northern Cyprus could mean for the reunification talks.",
+   "watch": "Low operational risk. The vote may change north–south talks; monitor only."
+  },
+  {
+   "iso3": "PAK",
+   "day": "2026-12-07",
+   "z": 1.39,
+   "signal": "real event",
+   "what_happened": "Militants attacked a mining camp and killed 8 hostages, including an Australian; Canada's Barrick suspended its Pakistan mining operations. Pakistan says all attackers are dead and accuses India's spy agency of orchestrating it. (Pakistan was also the top anomaly of the 12-05 batch day, z 8.8.)",
+   "sources": [
+    "https://www.klcc.org/npr-news/2026-12-06/canadas-barrick-suspends-pakistan-mining-operations-after-militants-kill-8",
+    "https://www.bluemountainsgazette.com.au/story/9403756/devastating-aussie-killed-in-attack-on-pakistan-mine/",
+    "https://www.news-gazette.com/news/nation-world/pakistan-accuses-indian-spy-agency-of-orchestrating-deadly-mine-attack/article_217644da-902b-593a-ba8f-18c4a8b56b67.html",
+    "https://www.smh.com.au/world/asia/a-forgotten-war-claims-an-australian-life-and-it-was-only-a-matter-of-time-20261206-p61k6o.html"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "All facts in titles; the idea's word 'Balochistan' is outside knowledge, not from the sources (idea only).",
+   "video_idea_v1": "'The forgotten war in Balochistan' — why foreign mining projects keep getting hit, and what Barrick's exit means for Pakistan's economy.",
+   "watch": "Direct threat to foreign-run mining sites: militants killed 8 hostages and Barrick has suspended operations. Review site security and staff movement near mining projects."
+  },
+  {
+   "iso3": "LBN",
+   "day": "2026-12-07",
+   "z": 1.34,
+   "signal": "real event",
+   "what_happened": "Clashes between Hezbollah supporters and Lebanese security forces (80+ personnel hurt since Tuesday) over disarmament; Hezbollah's chief announced mobilisation and called a 'Black Sunday', President Aoun warned against escalation.",
+   "sources": [
+    "https://www.naharnet.com:443/stories/en/324242-aoun-warns-against-escalation-as-hezbollah-calls-for-black-sunday",
+    "https://www.naharnet.com:443/stories/en/324238-fresh-clashes-with-hezbollah-supporters-as-salam-says-over-80-security-personnel-hurt-since-tuesday",
+    "http://www.zerohedge.com/geopolitical/hezbollah-chief-announces-start-mobilization-defend-existence-amid-beirut-clashes",
+    "https://www.jpost.com/middle-east/article-917271"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "80+ security personnel hurt, mobilisation, Aoun warning all in titles.",
+   "video_idea_v1": "Explainer: why Lebanon's state is now confronting Hezbollah directly, and the civil-war risk.",
+   "watch": "Street clashes and a call for mobilisation: high risk of road closures and violence in Beirut. Restrict non-essential travel and confirm staff check-ins."
+  },
+  {
+   "iso3": "MYS",
+   "day": "2026-12-07",
+   "z": 1.41,
+   "signal": "real event",
+   "what_happened": "Malaysia confirmed that the ocean search for missing flight MH370 is resuming; smaller stories: nearly 1,500 Myanmar nationals sent home, East Coast Rail Link tickets go on sale.",
+   "sources": [
+    "https://www.westernadvocate.com.au/story/9404054/ocean-search-for-missing-mh370-plane-to-resume/",
+    "https://english.news.cn/20261207/02a24d9ba1524bda8d69383886c3576f/c.html",
+    "http://www.goskagit.com/news/world/malaysia-sends-nearly-1-500-myanmar-nationals-home-in-new-wave-of-return/article_b1a6288a-d904-57f2-b40a-cc400f4c64b8.html"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "MH370 search resumption confirmed by two sources (incl. Xinhua).",
+   "video_idea_v1": "'MH370, 12 years on': what the new search is looking at and why it restarted now.",
+   "watch": "No operational risk: the MH370 search is a media story, not a security event."
+  },
+  {
+   "iso3": "TWN",
+   "day": "2026-12-07",
+   "z": 1.39,
+   "signal": "mixed",
+   "what_happened": "No single event: an Nvidia Taiwan employee was indicted for smuggling chips to China via Japan, and the Taiwan stock market opened down over 900 points; the rest is routine local news. The rise is mostly a heavier-than-usual Chinese-language local news day.",
+   "sources": [
+    "http://www.shikoku-np.co.jp/national/international/article.aspx?id=20261206000238",
+    "https://news.ustv.com.tw/newsdetail/20261207A001007"
+   ],
+   "human_check": "partly",
+   "claude_precheck": "partly",
+   "claude_precheck_note": "Cited facts are right, but the claim that the rise is a 'heavier local news day' is a guess; the driver is unclear.",
+   "video_idea_v1": "Only if the market fall continues: 'How chip export controls reach Taiwan's own engineers'.",
+   "watch": "No physical risk. Watch the market fall and chip export-control cases involving local staff."
+  },
+  {
+   "iso3": "SWE",
+   "day": "2026-12-07",
+   "z": 1.76,
+   "signal": "mixed",
+   "what_happened": "Partly real: the Nobel Prizes turn 125 with a week of events before the 10 December ceremony, and SIPRI reported record arms sales. But many top 'Sweden' articles are unrelated Spanish domestic stories, so part of the rise looks like a geocoding artefact.",
+   "sources": [
+    "https://www.diariodecadiz.es/sociedad/premios-nobel-cumplen-125-anos_0_2008670532.html",
+    "https://www.muensterschezeitung.de/nachrichten/politik/friedensforscher-rekord-bei-ruestungsumsaetzen-3746598",
+    "https://www.laverdad.es/sociedad/carmen-borrego-desolada-distanciamiento-terelu-campos-20261206140226-ntrc.html"
+   ],
+   "human_check": "partly",
+   "claude_precheck": "partly",
+   "claude_precheck_note": "Nobel 125 and record arms sales are in the sources; the cited Spanish article (page text checked) never mentions Sweden, so the artefact is real, but its cause is unproven.",
+   "video_idea_v1": "Nobel week preview ('125 years of Nobel: the prizes nobody expected'), but treat the size of the spike with caution.",
+   "watch": "No operational risk. Nobel week events in Stockholm (until 10 Dec) may bring crowds and extra security."
+  },
+  {
+   "iso3": "TUR",
+   "day": "2026-12-07",
+   "z": 1.33,
+   "signal": "noise",
+   "what_happened": "Mostly a data artefact: British Christmas shopping pieces (M&S 'picky bits', Christmas gift lists) are geocoded to Türkiye, almost certainly from the word 'turkey'. The real Turkish news is snow closing schools in several provinces and a 14-day budget debate in parliament.",
+   "sources": [
+    "https://www.getsurrey.co.uk/whats-on/shopping/ms-food-picky-bits-christmas-35003355",
+    "https://www.birgun.net/haber/pes-pese-aciklaniyor-pek-cok-ilde-egitime-kar-engeli-750461",
+    "https://www.bursadabugun.com/haber/meclis-te-kesintisiz-14-gunluk-butce-maratonu-yarin-basliyor-1968843.html"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "Page text checked: the M&S article mentions only 'Mini Turkey Feast Toasties' / 'turkey gravy'. Extra: the Channel-crossing article is tagged Türkiye because the girl was 'a Turkish national' (GDELT turns nationalities into places).",
+   "video_idea_v1": "No video. Data note: a December 'turkey' false positive the radar should down-weight.",
+   "watch": "Mostly a data artefact; the real items (snow closing schools, a budget debate) are low risk. No action."
+  },
+  {
+   "iso3": "VNM",
+   "day": "2026-12-07",
+   "z": null,
+   "signal": "noise",
+   "what_happened": "Data artefact: the top 'Vietnam' items are pages from football live-stream sites (xoilaclive, cakhiatvzx) listing foreign matches in Vietnamese, not news about Vietnam. Vietnam hit z 10 on the first (whole-day baseline) version of the live z.",
+   "sources": [
+    "https://xoilaclive.cc/truc-tiep/club-deportivo-guadalajara-vs-rayados-de-monterrey-07-12-2026/",
+    "https://cakhiatvzx.cc/truc-tiep/ca-rosario-central-vs-boca-juniors-07-12-2026/?blv=170430"
+   ],
+   "human_check": "correct",
+   "claude_precheck": "correct",
+   "claude_precheck_note": "Titles are 'Link Trực Tiếp <match>' (live-stream links) on foreign football; site returned 403, so judged from titles only.",
+   "video_idea_v1": "No video. Data note: live-stream spam domains should be filtered at parse time.",
+   "watch": "Data artefact (live-stream spam). No action."
+  }
+ ],
+ "precheck": "claude_precheck: Claude re-read the cited titles and, for TUR and SWE, the article page text; the human reviewer confirms or overrides in human_check.",
+ "human_check_note": "2026-12-07: the user reviewed Claude's pre-labels and the cited sources and agreed with all 10 (8 correct, 2 partly).",
+ "audience_note": "2026-12-07: audience changed from video creators to corporate security / travel-risk teams; the 'watch' field replaces the earlier video idea (kept as video_idea_v1). The human check covered what_happened + signal, which did not change."
+}
