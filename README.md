@@ -69,6 +69,8 @@ scripts/                    export, Dataproc runner, Mongo loader, DuckDB build,
 dashboard/api.py            FastAPI (heat, countries, country detail, search)
 dashboard/web/index.html    3D globe front end
 tests/test_zscore.py        synthetic test of the anomaly score
+queries/                    the 8 key queries (SQL files + runner) and RESULTS.md with their real output
+AGENTS.md, agents/          how Claude was used and controlled (read-only MCP, skill instructions, checks)
 evidence/                   metrics, logs, EDA charts, screenshots, query cards, AI briefs + human check
 slides/                     deck generator (build_deck.py), speaker script (script.md), .pptx
 proposal/                   original project proposal
@@ -93,6 +95,7 @@ WORKERS=6 OUT=gs://<bucket>/gdelt/radar_out/full_v2 bash scripts/run_radar_datap
 python scripts/load_serving.py data/full_v2
 python scripts/build_duckdb.py data/full_v2 data/radar.duckdb
 python scripts/ask_twice.py data/radar.duckdb
+python queries/run_queries.py data/radar.duckdb --day 2026-12-05   # writes queries/RESULTS.md
 
 # 4. Live layer (on a small VM, as systemd services)
 python streaming/gdelt_poller.py --since <UTC time>
@@ -123,6 +126,8 @@ python scripts/verify_sample.py
 - **The translated feed lands about 1 h late**, so the newest slots are English-only → live windows end at the newest *complete* 15-minute slot.
 - **14% of rows are syndicated copies** and 21% have no location → removed or excluded in Spark.
 
+**Key queries:** 8 queries over DuckDB, MongoDB and Atlas Search (plus the Spark window query in `spark/radar_batch.py`, which Q4 recomputes) — indexed find with `explain()`, aggregation pipelines with `$unwind`/`$lookup`/`$filter`, full-text `$search`, 60-day window functions, a 3-table join and the live stream — each with its real output, timing and check in [`queries/RESULTS.md`](queries/RESULTS.md).
+
 **Ask it twice:** 4 of 4 questions (top anomalous countries, rising topics, a 14-day series, hottest cells) give identical results in DuckDB SQL and MongoDB MQL (`scripts/ask_twice.py`, `evidence/ask_twice.json`).
 
-**AI step:** Claude, through the MongoDB MCP server (read-only), wrote 10 briefs for the 24 h hot list: what happened, real event or data artefact, and why it matters for a risk team. All 32 cited URLs were verified to exist in Atlas for that country. Claude labelled 6 spikes as real events (Gambia election, Eisenkot government in Israel, Pakistan mine attack, Lebanon–Hezbollah clashes, northern Cyprus election, MH370 search), 2 as mixed and 2 as data artefacts. For example, UK "Christmas turkey" shopping pieces were geocoded to Türkiye. **Check:** Claude pre-labelled each brief against its cited sources (re-reading the page text for the two artefact cases). A human reviewer confirmed all 10 labels: **8 correct, 2 partly correct, 0 wrong**. Both "partly" are attribution guesses (TWN, SWE), not wrong facts. The page check also found a second artefact type: nationality words ("a Turkish national") geocode the story to that country. Details: `evidence/ai_briefs_check.md`.
+**AI step:** Claude, through the MongoDB MCP server (read-only), wrote 10 briefs for the 24 h hot list: what happened, real event or data artefact, and why it matters for a risk team. All 32 cited URLs were verified to exist in Atlas for that country. Claude labelled 6 spikes as real events (Gambia election, Eisenkot government in Israel, Pakistan mine attack, Lebanon–Hezbollah clashes, northern Cyprus election, MH370 search), 2 as mixed and 2 as data artefacts. For example, UK "Christmas turkey" shopping pieces were geocoded to Türkiye. **Check:** Claude pre-labelled each brief against its cited sources (re-reading the page text for the two artefact cases). A human reviewer confirmed all 10 labels: **8 correct, 2 partly correct, 0 wrong**. Both "partly" are attribution guesses (TWN, SWE), not wrong facts. The page check also found a second artefact type: nationality words ("a Turkish national") geocode the story to that country. Details: `evidence/ai_briefs_check.md`. How Claude was instructed and limited: [`AGENTS.md`](AGENTS.md).

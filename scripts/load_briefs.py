@@ -1,7 +1,8 @@
 """Load the AI step's output into MongoDB (news_radar.briefs) so the dashboard panel can show it.
 
 The AI step: Claude reads each hot country's headlines through the MongoDB MCP server (read-only), and
-writes, per country, what happened and a one-sentence video idea, citing the article URLs it used.
+writes, per country, what happened, real event or data artefact, and a "why it matters" note for a
+  security / travel-risk team, citing the article URLs it used (agents/skills/news-brief/SKILL.md).
 Those briefs are saved as evidence/ai_briefs.json; this script only validates and upserts them:
   - every cited URL must exist in news_radar.articles for that country (no invented sources);
   - the human check (correct / partly / wrong) is stored next to each brief when it has been done.
