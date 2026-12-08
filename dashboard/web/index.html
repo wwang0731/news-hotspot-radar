@@ -195,7 +195,8 @@ fetch("https://cdn.jsdelivr.net/gh/vasturiano/globe.gl/example/datasets/ne_110m_
     .polygonsData(geo.features.filter(f => f.properties.ISO_A2 !== "AQ"))
     .polygonCapColor(f => SEARCH && SEARCH[f.properties.ADM0_A3] ? `rgba(37,125,224,${Math.min(.7, .18 + SEARCH[f.properties.ADM0_A3] / SEARCH._max * .5)})` : "rgba(0,0,0,0)")
     .polygonSideColor(() => "rgba(0,0,0,0)")
-    .polygonStrokeColor(() => "rgba(160,190,255,.22)").polygonAltitude(0.001)
+    .polygonStrokeColor(() => "rgba(160,190,255,.22)").polygonAltitude(0.002)
+    .polygonCapCurvatureResolution(1.5)   // finer cap mesh: big countries (USA, RUS) no longer dip under the sphere
     .polygonLabel(f => { const iso = f.properties.ADM0_A3, c = countriesNow[iso];
       const sr = SEARCH && SEARCH[iso] ? `<br>${SEARCH[iso]} matching articles` : "";
       return `<div class="tip"><b>${esc(f.properties.NAME)}</b><br>${c ? `${c.n.toLocaleString()} articles · z ${c.z}` : "click for details"}${sr}</div>`; })

@@ -2,6 +2,10 @@
 
 ADSP 32030 Scalable Data — Final Project
 
+![News Radar demo: click the United States, search "Trump", then open Togo from the hot list](docs/demo.gif)
+
+*Live dashboard (recorded 2026-12-07). The US has the most news by far but is normal for itself (z −0.6); Togo has 114 articles but is far above its own normal, with terrorism and elections rising.*
+
 ## Problem
 
 **Audience:** security and travel-risk teams at mid-size companies and NGOs with staff and sites in many countries.
