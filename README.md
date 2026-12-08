@@ -2,12 +2,12 @@
 
 **A live 3D globe that shows which countries are far above their *own* normal level of news coverage right now, and what happened there, built from about 270 K news articles a day.**
 
-[![Live demo](https://img.shields.io/badge/live_demo-136.71.160.46%3A8000-2ea043?style=flat-square)](http://136.71.160.46:8000)
-![Spark](https://img.shields.io/badge/Apache_Spark-Dataproc-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![Structured Streaming](https://img.shields.io/badge/Structured_Streaming-every_15_min-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-+_Atlas_Search-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![DuckDB](https://img.shields.io/badge/DuckDB-analytics-FFF000?style=flat-square&logo=duckdb&logoColor=black)
-![Claude MCP](https://img.shields.io/badge/Claude-MongoDB_MCP_(read--only)-D97757?style=flat-square&logo=anthropic&logoColor=white)
+[![Live demo](docs/badges/live_demo.svg)](http://136.71.160.46:8000)
+![Spark](docs/badges/spark.svg)
+![Structured Streaming](docs/badges/streaming.svg)
+![MongoDB Atlas](docs/badges/mongodb.svg)
+![DuckDB](docs/badges/duckdb.svg)
+![Claude MCP](docs/badges/claude_mcp.svg)
 
 ADSP 32030 Scalable Data — Final Project · the live demo runs on a small VM until the course ends (December 2026)
 
