@@ -2,14 +2,16 @@
 
 **A live 3D globe that shows which countries are far above their *own* normal level of news coverage right now, and what happened there, built from about 270 K news articles a day.**
 
-[![Live demo](docs/badges/live_demo.svg)](http://136.71.160.46:8000)
-![Spark](docs/badges/spark.svg)
-![Structured Streaming](docs/badges/streaming.svg)
-![MongoDB Atlas](docs/badges/mongodb.svg)
-![DuckDB](docs/badges/duckdb.svg)
-![Claude MCP](docs/badges/claude_mcp.svg)
+![Cloud: GCP · Dataproc · BigQuery · GCS](docs/badges/cloud.svg)
+![Batch processing: Apache Spark](docs/badges/batch.svg)
+![Stream processing: Spark Structured Streaming](docs/badges/streaming.svg)
+![NoSQL + search: MongoDB Atlas](docs/badges/nosql.svg)
+![SQL analytics: DuckDB](docs/badges/sql.svg)
+![Architecture: Lambda (batch + streaming)](docs/badges/arch.svg)
+![Serving: FastAPI · 3D web dashboard](docs/badges/api.svg)
+![AI: LLM agent via MCP, validated output](docs/badges/ai.svg)
 
-ADSP 32030 Scalable Data — Final Project · the live demo runs on a small VM until the course ends (December 2026)
+ADSP 32030 Scalable Data — Final Project
 
 **Contents:** [What it does](#what-it-does) · [Demo](#demo) · [Architecture](#architecture) · [Results](#results) · [Data sources](#data-sources) · [Repo layout](#repo-layout) · [How to run](#how-to-run)
 

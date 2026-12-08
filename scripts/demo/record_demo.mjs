@@ -3,7 +3,7 @@
 import { chromium } from "playwright-core";
 import fs from "fs";
 
-const URL = "http://136.71.160.46:8000/?v=7";
+const URL = process.env.RADAR_URL || "http://localhost:8000/";   // e.g. RADAR_URL=http://<vm-ip>:8000/ node record_demo.mjs
 const FPS = 15, W = 1600, H = 900;
 const OUT = URL_("frames");
 function URL_(d) { fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d); return d; }
